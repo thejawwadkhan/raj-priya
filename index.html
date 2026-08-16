@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raj &amp; Priya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ambient glitter canvas, sits behind all content -->
+<canvas id="glitter-canvas"></canvas>
+
+<!-- Falling petals, fixed to viewport -->
+<canvas id="petal-canvas"></canvas>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-mark">
+    <div class="om-spin">ॐ</div>
+    <p>श्री गणेशाय नमः</p>
+  </div>
+</div>
+
+<!-- Nav -->
+<header class="site-nav">
+  <span class="nav-mark">R &amp; P</span>
+  <nav>
+    <a href="#couple">Couple</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reveal">Reveal</a>
+    <a href="#functions">Functions</a>
+  </nav>
+</header>
+
+<!-- Floating music toggle -->
+<button id="music-toggle" aria-label="Toggle music">
+  <svg viewBox="0 0 24 24" width="18" height="18" class="note-icon"><path fill="currentColor" d="M9 17V4.6a1 1 0 0 1 1.24-.97l8 2A1 1 0 0 1 19 6.6V16m-10 1a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-1a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span id="music-label">Music</span>
+</button>
+<audio id="bg-music" src="music.mp3" loop></audio>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-arch">
+    <p class="eyebrow">ॐ श्री गणेशाय नमः</p>
+    <p class="hero-kicker">Together with their families</p>
+    <h1 class="hero-names"><span>Raj</span><span class="amp">&amp;</span><span>Priya</span></h1>
+    <p class="hero-sub">invite you to celebrate the beginning of their sacred vivah</p>
+    <div class="hero-divider" aria-hidden="true">
+      <svg viewBox="0 0 200 24"><path d="M0 12h70 M130 12h70" stroke="currentColor" stroke-width="1"/><path d="M100 2l10 10-10 10-10-10z" fill="currentColor"/></svg>
+    </div>
+    <a href="#functions" class="btn-gold">See the Functions</a>
+  </div>
+</section>
+
+<!-- COUPLE -->
+<section class="couple" id="couple">
+  <p class="section-eyebrow">The Couple</p>
+  <h2 class="section-title">Two Souls, One Vivah</h2>
+  <div class="couple-grid">
+    <figure class="arch-frame">
+      <img src="groom.jpg" alt="The Groom">
+      <figcaption>Raj <span>Groom</span></figcaption>
+    </figure>
+    <div class="couple-motif" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 6a44 44 0 1 0 .001 0Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M50 20a30 30 0 1 0 .001 0Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+    </div>
+    <figure class="arch-frame">
+      <img src="bride.jpg" alt="The Bride">
+      <figcaption>Priya <span>Bride</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <p class="section-eyebrow">Moments</p>
+  <h2 class="section-title">Our Gallery</h2>
+  <div class="gallery-grid">
+    <div class="g-item"><img src="one.jpg" alt="Moment one" loading="lazy"></div>
+    <div class="g-item"><img src="two.jpg" alt="Moment two" loading="lazy"></div>
+    <div class="g-item"><img src="three.jpg" alt="Moment three" loading="lazy"></div>
+    <div class="g-item"><img src="four.jpg" alt="Moment four" loading="lazy"></div>
+    <div class="g-item"><img src="five.jpg" alt="Moment five" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- SCRATCH REVEAL -->
+<section class="reveal" id="reveal">
+  <p class="section-eyebrow">Just For You</p>
+  <h2 class="section-title">Scratch to Reveal</h2>
+  <p class="reveal-hint">Scratch just <strong>10%</strong> of the card &mdash; the rest reveals itself</p>
+  <div class="scratch-wrap">
+    <div class="scratch-arch">
+      <img id="reveal-image" src="scratch.jpg" alt="Couple reveal">
+      <canvas id="scratch-canvas"></canvas>
+    </div>
+    <button id="scratch-reset" class="btn-outline">Reset Card</button>
+  </div>
+</section>
+
+<!-- FUNCTIONS / EVENTS -->
+<section class="functions" id="functions">
+  <p class="section-eyebrow">The Celebrations</p>
+  <h2 class="section-title">Wedding Functions</h2>
+
+  <div class="timeline">
+
+    <article class="event-card" data-event="roka">
+      <div class="event-icon">🙏</div>
+      <div class="event-body">
+        <p class="event-date">Fri, 4 Dec 2026 &middot; 6:00 PM</p>
+        <h3>Roka <span>Tilak</span></h3>
+        <p>The families gather to exchange sweets and blessings, formally marking the beginning of the wedding journey.</p>
+        <p class="event-venue">📍 Shree Krishna Bhavan, Chandni Chowk, Delhi</p>
+        <div class="event-map">
+          <iframe title="Roka venue map" loading="lazy" src="https://www.google.com/maps?q=28.6507,77.2334&output=embed"></iframe>
+        </div>
+      </div>
+    </article>
+
+    <article class="event-card reverse" data-event="haldi">
+      <div class="event-icon">🌼</div>
+      <div class="event-body">
+        <p class="event-date">Sat, 5 Dec 2026 &middot; 11:00 AM</p>
+        <h3>Haldi</h3>
+        <p>Turmeric paste is applied for a golden glow, filled with music, laughter and family teasing.</p>
+        <p class="event-venue">📍 Sabz Bagh Lawns, Connaught Place, Delhi</p>
+        <div class="event-map">
+          <iframe title="Haldi venue map" loading="lazy" src="https://www.google.com/maps?q=28.6139,77.2090&output=embed"></iframe>
+        </div>
+      </div>
+    </article>
+
+    <article class="event-card" data-event="mehendi">
+      <div class="event-icon">🖐️</div>
+      <div class="event-body">
+        <p class="event-date">Sat, 5 Dec 2026 &middot; 6:00 PM</p>
+        <h3>Mehendi</h3>
+        <p>Intricate henna, dholak beats and dance as the bride's hands are adorned for the big day.</p>
+        <p class="event-venue">📍 Gulmohar Garden, Sector 50, Noida</p>
+        <div class="event-map">
+          <iframe title="Mehendi venue map" loading="lazy" src="https://www.google.com/maps?q=28.5355,77.3910&output=embed"></iframe>
+        </div>
+      </div>
+    </article>
+
+    <article class="event-card reverse" data-event="sangeet">
+      <div class="event-icon">🎶</div>
+      <div class="event-body">
+        <p class="event-date">Sun, 6 Dec 2026 &middot; 7:00 PM</p>
+        <h3>Sangeet</h3>
+        <p>A night of music, dance performances and celebration as both families come together before the vivah.</p>
+        <p class="event-venue">📍 Zafar Palace, Sector 29, Gurugram</p>
+        <div class="event-map">
+          <iframe title="Sangeet venue map" loading="lazy" src="https://www.google.com/maps?q=28.4595,77.0266&output=embed"></iframe>
+        </div>
+      </div>
+    </article>
+
+    <article class="event-card" data-event="vivah">
+      <div class="event-icon">🔥</div>
+      <div class="event-body">
+        <p class="event-date">Sat, 12 Dec 2026 &middot; 5:00 PM</p>
+        <h3>Vivah</h3>
+        <p>The sacred pheras around the holy fire, uniting two souls as one before family, friends and the divine.</p>
+        <p class="event-venue">📍 Shree Mandir Community Hall, Old Delhi</p>
+        <div class="event-map">
+          <iframe title="Vivah venue map" loading="lazy" src="https://www.google.com/maps?q=28.6507,77.2334&output=embed"></iframe>
+        </div>
+      </div>
+    </article>
+
+    <article class="event-card reverse" data-event="reception">
+      <div class="event-icon">🎉</div>
+      <div class="event-body">
+        <p class="event-date">Sun, 13 Dec 2026 &middot; 8:00 PM</p>
+        <h3>Reception</h3>
+        <p>A grand celebration hosted by the families to honor the newly married couple with a feast.</p>
+        <p class="event-venue">📍 Grand Marigold Banquet, Rohini, Delhi</p>
+        <div class="event-map">
+          <iframe title="Reception venue map" loading="lazy" src="https://www.google.com/maps?q=28.6129,77.2295&output=embed"></iframe>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <svg class="footer-motif" viewBox="0 0 100 40" aria-hidden="true"><path d="M0 30h30 M70 30h30 M50 5l12 25H38Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+  <p>शुभ विवाह &mdash; with love, Raj &amp; Priya</p>
+  <p class="tiny">Made with blessings and a little glitter</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
